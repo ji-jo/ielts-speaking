@@ -1,78 +1,19 @@
-import type { QA, TestSet } from './questions'
+import type { TestSet } from './questions'
 
-// Sourced from "Speaking - Ebi Tahasoni" course material (Part 1 topic banks,
-// Part 2 sample topics with vocabulary, and Part 3 discussion questions).
-
-const part1Clusters: Record<string, QA[]> = {
-  family: [
-    { question: 'Do you have a large family or a small family?' },
-    { question: 'Can you tell me something about them?' },
-    { question: 'How much time do you manage to spend with members of your family?' },
-    { question: 'What sorts of things do you like to do together?' },
-    { question: 'Did/Do you get on well with your family? Why?' },
-  ],
-  accommodation: [
-    { question: "What kind of accommodation do you live in? What's it like?" },
-    { question: 'Have you always lived there?' },
-    { question: 'What are the main advantages of this accommodation?' },
-    { question: 'What changes would you like to make to improve it?' },
-    { question: 'Would it be easy for you to move to another accommodation?' },
-    { question: 'Do many people in your country live in such accommodation?' },
-  ],
-  job: [
-    { question: "What's your job?" },
-    { question: 'Is it a common job in your country?' },
-    { question: 'What are your working hours like?' },
-    { question: 'Do you get a lot of vacation and off time?' },
-    { question: 'Are you thinking of changing your job?' },
-  ],
-  friends: [
-    { question: 'Do you prefer to have one particular friend or a group of friends? Why?' },
-    { question: 'Are your friends mostly your age or different ages? Why?' },
-    { question: 'What do you like doing most with your friend/s?' },
-    { question: 'The last time you saw your friends, what did you do together?' },
-    { question: 'What makes a friend into a good friend?' },
-    { question: 'Do you think it is important to keep in contact with friends you knew as a child? Why?' },
-  ],
-  leisure: [
-    { question: 'Do you have any hobbies or interests? What are they?' },
-    { question: 'How did you become interested in that hobby or interest?' },
-    { question: 'What is there to do in your free time in your hometown?' },
-    { question: 'How do you usually spend your holidays?' },
-    { question: 'Is there anywhere you would particularly like to visit? Why?' },
-  ],
-  food: [
-    { question: 'What kinds of food do you like to eat?' },
-    { question: 'What kind of new food would you like to try? Why?' },
-    { question: 'Do you like cooking? What was the last meal you cooked?' },
-    { question: 'Do you prefer home-cooked food or food from restaurants? Why?' },
-  ],
-  country: [
-    { question: 'Which part of your country do most people live in?' },
-    { question: 'Tell me about the main industries there.' },
-    { question: 'How easy is it to travel around your country?' },
-    { question: 'Has your country changed much since you were a child?' },
-  ],
-  entertainment: [
-    { question: 'Do you prefer relaxing at home or going out in the evening? Why?' },
-    { question: 'When you go out for an evening, what do you like to do?' },
-    { question: 'How popular is this with other people in your country?' },
-    { question: 'Is there any kind of entertainment you do not like? Why?' },
-  ],
-  technology: [
-    { question: 'How often do you use electric appliances at home or office?' },
-    { question: 'How do you think they help you with your chores?' },
-    { question: 'Are there any other advantages?' },
-    { question: 'Are there any drawbacks to using these appliances?' },
-    { question: 'Do you think people should use electric appliances more or less than they do now?' },
-  ],
-}
+// Sourced from "Speaking - Ebi Tahasoni" course material (Part 2 sample topics
+// with vocabulary and Part 3 discussion questions). Part 1 questions are
+// written to match each set's subject so all three parts stay on one topic.
 
 export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-historic-place',
     title: 'Interesting Historic Place',
-    part1: part1Clusters.family,
+    part1: [
+      { question: 'Are there many historic places in the area where you live?' },
+      { question: 'Do you often visit places of historical interest?' },
+      { question: 'Have you ever visited a museum? What was it like?' },
+      { question: 'Do you think old buildings should be preserved?' },
+    ],
     part2: {
       topic: 'Describe an interesting historic place',
       prompt: 'You should say:',
@@ -96,7 +37,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-impressive-city',
     title: 'A City That Impressed You',
-    part1: part1Clusters.accommodation,
+    part1: [
+      { question: 'What city do you live in? What is it like?' },
+      { question: 'Have you visited many other cities?' },
+      { question: 'Do you prefer living in a city or somewhere quieter?' },
+      { question: 'What do you like most about the city you live in?' },
+    ],
     part2: {
       topic: 'Describe a city you have visited which has impressed you',
       prompt: 'You should say:',
@@ -118,7 +64,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-favourite-author',
     title: 'Your Favourite Writer',
-    part1: part1Clusters.leisure,
+    part1: [
+      { question: 'Do you like reading?' },
+      { question: 'What kind of books do you usually read?' },
+      { question: 'Did you read a lot as a child?' },
+      { question: 'Do you prefer reading books or watching films?' },
+    ],
     part2: {
       topic: 'Talk about your favourite writer (author)',
       prompt: 'You should say:',
@@ -139,7 +90,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-tv-commercial',
     title: 'A TV Commercial You Like',
-    part1: part1Clusters.entertainment,
+    part1: [
+      { question: 'Do you watch a lot of television?' },
+      { question: 'What kind of TV programmes do you like?' },
+      { question: 'Do you often see advertisements when you watch TV?' },
+      { question: 'Do you think advertisements influence what people buy?' },
+    ],
     part2: {
       topic: 'Describe a TV commercial you like very much',
       prompt: 'You should say:',
@@ -167,7 +123,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-important-festival',
     title: 'An Important Festival',
-    part1: part1Clusters.country,
+    part1: [
+      { question: 'Do you celebrate any festivals in your country?' },
+      { question: 'What is your favourite festival or celebration?' },
+      { question: 'How do people usually celebrate festivals where you live?' },
+      { question: 'Did you enjoy festivals more as a child?' },
+    ],
     part2: {
       topic: 'Describe a festival that is important in your country',
       prompt: 'You should say:',
@@ -191,7 +152,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-childhood-memory',
     title: 'A Childhood Memory',
-    part1: part1Clusters.family,
+    part1: [
+      { question: 'Can you tell me about your childhood?' },
+      { question: 'Where did you grow up?' },
+      { question: 'What did you like to do as a child?' },
+      { question: 'Do you remember much about your early school days?' },
+    ],
     part2: {
       topic: 'Describe a memory of your childhood',
       prompt: 'You should say:',
@@ -216,7 +182,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-favourite-shop',
     title: 'A Favourite Shop or Store',
-    part1: part1Clusters.job,
+    part1: [
+      { question: 'Do you enjoy shopping?' },
+      { question: 'What kind of shops do you usually visit?' },
+      { question: 'Do you prefer shopping online or in person?' },
+      { question: 'How often do you go shopping?' },
+    ],
     part2: {
       topic: 'Talk about a favourite shop or store',
       prompt: 'You should say:',
@@ -237,7 +208,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-holiday-resort',
     title: 'A Favourite Holiday Resort',
-    part1: part1Clusters.food,
+    part1: [
+      { question: 'Do you enjoy travelling?' },
+      { question: 'What kind of holidays do you like?' },
+      { question: 'Do you prefer holidays in your own country or abroad?' },
+      { question: 'Who do you usually go on holiday with?' },
+    ],
     part2: {
       topic: 'Talk about your favourite holiday resort',
       prompt: 'You should say:',
@@ -258,7 +234,12 @@ export const pdfTestSets: TestSet[] = [
   {
     id: 'pdf-admired-friend',
     title: 'A Friend You Admire',
-    part1: part1Clusters.technology,
+    part1: [
+      { question: 'Do you have a lot of friends?' },
+      { question: 'How do you usually meet new friends?' },
+      { question: 'What qualities do you look for in a friend?' },
+      { question: 'Do you prefer having one close friend or a large group of friends?' },
+    ],
     part2: {
       topic: 'Describe a friend whom you admire very much',
       prompt: 'You should say:',
